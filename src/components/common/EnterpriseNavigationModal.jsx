@@ -19,6 +19,7 @@ import {
   TrendingUp,
   CreditCard,
   ShieldCheck,
+  CheckCircle2,
   X
 } from 'lucide-react';
 import Modal from './Modal';
@@ -36,7 +37,8 @@ export default function EnterpriseNavigationModal({ isOpen, onClose }) {
         { label: 'Celebration Gift Registry', path: '/registry', icon: <Gift size={14} />, desc: 'Wedding & event registry' },
         { label: 'Shopper Lost & Found', path: '/lost-and-found', icon: <HelpCircle size={14} />, desc: 'Vault property custody' },
         { label: 'Private VIP Fitting Salons', path: '/vip-salons', icon: <Crown size={14} />, desc: 'Presidential dressing suites' },
-        { label: 'Architectural Audio Tour', path: '/audio-tour', icon: <Headphones size={14} />, desc: 'Binaural soundscape walk' }
+        { label: 'Architectural Audio Tour', path: '/audio-tour', icon: <Headphones size={14} />, desc: 'Binaural soundscape walk' },
+        { label: '3D AR Virtual Fitting Room', path: '/ar-fitting-room', icon: <Sparkles size={14} />, desc: 'Biometric try-on & drape physics' }
       ]
     },
     {
@@ -48,6 +50,7 @@ export default function EnterpriseNavigationModal({ isOpen, onClose }) {
         { label: 'CCTV 4K Security Matrix', path: '/operations/cctv-matrix', icon: <Tv size={14} />, desc: 'PTZ surveillance gimbal controls' },
         { label: 'Guard Tour Dispatch', path: '/operations/guard-patrol', icon: <ShieldCheck size={14} />, desc: 'NFC patrol tag verification' },
         { label: 'Housekeeping & Robotics', path: '/operations/housekeeping-audit', icon: <Droplets size={14} />, desc: 'Autonomous scrubber telemetry' },
+        { label: 'Autonomous AMR Fleet SCADA', path: '/operations/robotics-fleet', icon: <Radio size={14} />, desc: 'Cleaning bots, drones & rovers' },
         { label: 'Subterranean Loading Docks', path: '/operations/dock-loading', icon: <Truck size={14} />, desc: 'Heavy freight bay schedule' },
         { label: 'Vertical Transport & Lifts', path: '/operations/vertical-transport', icon: <Layers size={14} />, desc: 'Escalator brake load diagnostics' },
         { label: 'DOOH 4K LED Billboards', path: '/operations/signage-ads', icon: <Tv size={14} />, desc: 'Signage ad slot contracts' },

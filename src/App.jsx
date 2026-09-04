@@ -190,6 +190,10 @@ import MallCuratedAudioWalk from './pages/customer/MallCuratedAudioWalk';
 // Interactive Celebratory Gift Registry & Wishlist
 import MallInteractiveGiftRegistry from './pages/customer/MallInteractiveGiftRegistry';
 
+// Autonomous Robotics Fleet SCADA & AR Virtual Fitting Room
+import AutonomousRoboticsFleetCommand from './pages/operations/AutonomousRoboticsFleetCommand';
+import ShopperAugmentedRealityFittingRoom from './pages/customer/ShopperAugmentedRealityFittingRoom';
+
 // Main Public Layout wrapper
 function MainLayout() {
   return (
@@ -413,6 +417,7 @@ export default function App() {
                               <Route path="/operations/water-utility" element={<WaterUtilityInfrastructureHub />} />
                               <Route path="/operations/cinema-projection" element={<CinemaProjectionBoothTelemetry />} />
                               <Route path="/operations/telecom-network" element={<TelecomNetworkInfrastructureHub />} />
+                              <Route path="/operations/robotics-fleet" element={<AutonomousRoboticsFleetCommand />} />
                             </Route>
 
                             {/* 6. FINANCIAL ACCOUNTING & PROCUREMENT (Finance/Manager/CEO Access) */}
@@ -455,6 +460,8 @@ export default function App() {
                             <Route path="/customer/audio-tour" element={<MallCuratedAudioWalk />} />
                             <Route path="/registry" element={<MallInteractiveGiftRegistry />} />
                             <Route path="/customer/registry" element={<MallInteractiveGiftRegistry />} />
+                            <Route path="/ar-fitting-room" element={<ShopperAugmentedRealityFittingRoom />} />
+                            <Route path="/customer/ar-fitting-room" element={<ShopperAugmentedRealityFittingRoom />} />
                           </Route>
 
                           {/* Fallback */}
