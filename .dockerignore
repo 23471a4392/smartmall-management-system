@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.env*.local
+coverage
+.vitest
+scratch
+*.zip
+.system_generated
+.gemini
+Dockerfile*
+README.md
