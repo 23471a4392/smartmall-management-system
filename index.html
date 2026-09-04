@@ -9,8 +9,36 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-primary-500 selection:text-white dark:bg-slate-950 dark:text-slate-100 min-h-screen">
-    <div id="root"></div>
+  <body style="background-color: #171717; color: #F5F5F5; margin: 0; min-height: 100vh;" class="antialiased selection:bg-[#C9A227] selection:text-black">
+    <div id="root">
+      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #171717; color: #D4AF37; font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div style="width: 48px; height: 48px; border: 3px solid #242424; border-top-color: #D4AF37; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+        <h2 style="margin-top: 16px; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; color: #F5F5F5;">SMARTMALL</h2>
+        <p style="margin-top: 4px; font-size: 11px; color: #888888;">Loading Enterprise Experience Platform...</p>
+        <style>
+          @keyframes spin { to { transform: rotate(360deg); } }
+        </style>
+      </div>
+    </div>
+    <script>
+      window.addEventListener('error', function(e) {
+        console.error('GLOBAL RUNTIME ERROR:', e.error || e.message);
+        var errDiv = document.getElementById('runtime-error-overlay');
+        if (!errDiv) {
+          errDiv = document.createElement('div');
+          errDiv.id = 'runtime-error-overlay';
+          errDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#121212;color:#ff5555;padding:24px;font-family:monospace;font-size:13px;z-index:999999;overflow:auto;';
+          document.body.appendChild(errDiv);
+        }
+        errDiv.innerHTML = '<h2 style="color:#D4AF37;font-size:18px;margin-bottom:12px;">SmartMall Diagnostic Error Catch</h2>' +
+          '<p><b>Error:</b> ' + (e.message || 'Unknown runtime error') + '</p>' +
+          '<p><b>Source:</b> ' + (e.filename || '') + ':' + (e.lineno || '') + '</p>' +
+          '<pre style="background:#1C1C1C;padding:12px;border:1px solid #333;border-radius:8px;color:#fff;overflow:auto;">' + (e.error && e.error.stack ? e.error.stack : '') + '</pre>';
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        console.error('UNHANDLED PROMISE REJECTION:', e.reason);
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
