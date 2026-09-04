@@ -1,0 +1,474 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+
+// Context Providers
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
+import { StoreDataProvider } from './context/StoreDataContext';
+import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
+import { OrderProvider } from './context/OrderContext';
+import { NotificationProvider } from './context/NotificationContext';
+import { ReviewProvider } from './context/ReviewContext';
+import { MallOperationsProvider } from './context/MallOperationsContext';
+
+// Common Components
+import Header from './components/common/Header';
+import Navbar from './components/common/Navbar';
+import Footer from './components/common/Footer';
+import ToastContainer from './components/common/ToastContainer';
+import ProtectedRoute from './components/common/ProtectedRoute';
+
+// Public Pages
+import Home from './pages/public/Home';
+import About from './pages/public/About';
+import Stores from './pages/public/Stores';
+import StoreDetails from './pages/public/StoreDetails';
+import Categories from './pages/public/Categories';
+import Products from './pages/public/Products';
+import ProductDetails from './pages/public/ProductDetails';
+import Offers from './pages/public/Offers';
+import Events from './pages/public/Events';
+import FloorDirectory from './pages/public/FloorDirectory';
+import MallDirectory from './pages/public/MallDirectory';
+import Parking from './pages/public/Parking';
+import FoodCourt from './pages/public/FoodCourt';
+import Entertainment from './pages/public/Entertainment';
+import Contact from './pages/public/Contact';
+import FAQ from './pages/public/FAQ';
+import HelpCenter from './pages/public/HelpCenter';
+import PrivacyPolicy from './pages/public/PrivacyPolicy';
+import TermsConditions from './pages/public/TermsConditions';
+
+// Auth Pages
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import ResetPassword from './pages/auth/ResetPassword';
+import EmailVerification from './pages/auth/EmailVerification';
+import ChangePassword from './pages/auth/ChangePassword';
+
+// Customer Pages
+import CustomerLayout from './pages/customer/CustomerLayout';
+import CustomerDashboard from './pages/customer/CustomerDashboard';
+import CustomerProfile from './pages/customer/CustomerProfile';
+import CustomerAddresses from './pages/customer/CustomerAddresses';
+import CustomerWishlist from './pages/customer/CustomerWishlist';
+import CustomerCart from './pages/customer/CustomerCart';
+import CustomerCheckout from './pages/customer/CustomerCheckout';
+import OrderConfirmation from './pages/customer/OrderConfirmation';
+import CustomerOrders from './pages/customer/CustomerOrders';
+import CustomerOrderDetails from './pages/customer/CustomerOrderDetails';
+import CustomerOrderTracking from './pages/customer/CustomerOrderTracking';
+import CustomerReviews from './pages/customer/CustomerReviews';
+import CustomerNotifications from './pages/customer/CustomerNotifications';
+import CustomerCoupons from './pages/customer/CustomerCoupons';
+import CustomerPayments from './pages/customer/CustomerPayments';
+import CustomerParking from './pages/customer/CustomerParking';
+import CustomerFoodCourt from './pages/customer/CustomerFoodCourt';
+import CustomerEntertainment from './pages/customer/CustomerEntertainment';
+import CustomerEvents from './pages/customer/CustomerEvents';
+import CustomerMallServices from './pages/customer/CustomerMallServices';
+
+// 11 Department-Specific Staff Pages
+import StaffLayout from './pages/staff/StaffLayout';
+import StoreSalesStaffDashboard from './pages/staff/StoreSalesStaffDashboard';
+import CashierStaffDashboard from './pages/staff/CashierStaffDashboard';
+import ParkingStaffDashboard from './pages/staff/ParkingStaffDashboard';
+import FoodCourtStaffDashboard from './pages/staff/FoodCourtStaffDashboard';
+import CinemaStaffDashboard from './pages/staff/CinemaStaffDashboard';
+import EventStaffDashboard from './pages/staff/EventStaffDashboard';
+import InventoryStaffDashboard from './pages/staff/InventoryStaffDashboard';
+import HousekeepingStaffDashboard from './pages/staff/HousekeepingStaffDashboard';
+import MaintenanceStaffDashboard from './pages/staff/MaintenanceStaffDashboard';
+import SecurityStaffDashboard from './pages/staff/SecurityStaffDashboard';
+import CustomerSupportStaffDashboard from './pages/staff/CustomerSupportStaffDashboard';
+
+// Manager Pages
+import ManagerLayout from './pages/manager/ManagerLayout';
+import ManagerDashboard from './pages/manager/ManagerDashboard';
+import ManagerFinancial from './pages/manager/ManagerFinancial';
+import ManagerRevenue from './pages/manager/ManagerRevenue';
+import ManagerSales from './pages/manager/ManagerSales';
+import ManagerEmployees from './pages/manager/ManagerEmployees';
+import ManagerAttendance from './pages/manager/ManagerAttendance';
+import ManagerShifts from './pages/manager/ManagerShifts';
+import ManagerStores from './pages/manager/ManagerStores';
+import ManagerInventory from './pages/manager/ManagerInventory';
+import ManagerCustomers from './pages/manager/ManagerCustomers';
+import ManagerTransactions from './pages/manager/ManagerTransactions';
+import ManagerOffers from './pages/manager/ManagerOffers';
+import ManagerReports from './pages/manager/ManagerReports';
+import ManagerAnalytics from './pages/manager/ManagerAnalytics';
+import ManagerSettings from './pages/manager/ManagerSettings';
+
+// CEO Pages
+import CEOLayout from './pages/ceo/CEOLayout';
+import CEODashboard from './pages/ceo/CEODashboard';
+import CEOBusinessOverview from './pages/ceo/CEOBusinessOverview';
+import CEOFinancialPerformance from './pages/ceo/CEOFinancialPerformance';
+import CEORevenueAnalytics from './pages/ceo/CEORevenueAnalytics';
+import CEOProfitLoss from './pages/ceo/CEOProfitLoss';
+import CEOStorePerformance from './pages/ceo/CEOStorePerformance';
+import CEOEmployeePerformance from './pages/ceo/CEOEmployeePerformance';
+import CEOCustomerAnalytics from './pages/ceo/CEOCustomerAnalytics';
+import CEOSalesAnalytics from './pages/ceo/CEOSalesAnalytics';
+import CEOGrowthAnalytics from './pages/ceo/CEOGrowthAnalytics';
+import CEOReports from './pages/ceo/CEOReports';
+import CEOStrategicInsights from './pages/ceo/CEOStrategicInsights';
+import CEOSettings from './pages/ceo/CEOSettings';
+
+// Enterprise Operational & BMS Pages
+import SmartEnergyGrid from './pages/operations/SmartEnergyGrid';
+import BuildingManagementHub from './pages/operations/BuildingManagementHub';
+import EmergencyCommandCenter from './pages/operations/EmergencyCommandCenter';
+
+// Commercial Leasing & Retail Standards
+import TenantLeasingHub from './pages/manager/TenantLeasingHub';
+import StoreAuditCompliance from './pages/manager/StoreAuditCompliance';
+
+// VIP Customer Experience, Omnichannel & Gamification
+import VIPPersonalShopper from './pages/customer/VIPPersonalShopper';
+import ClickAndCollectHub from './pages/customer/ClickAndCollectHub';
+import MallRewardsPlayground from './pages/customer/MallRewardsPlayground';
+
+// Financial Accounting & Vendor Procurement
+import MallAccountingHub from './pages/finance/MallAccountingHub';
+import VendorProcurementHub from './pages/finance/VendorProcurementHub';
+
+// Spatial Analytics & Predictive Forecasting
+import MallFootfallHeatmap from './pages/analytics/MallFootfallHeatmap';
+import PredictiveTenantForecasting from './pages/analytics/PredictiveTenantForecasting';
+
+// Staff Specialized Terminals
+import ParkingALPRTerminal from './pages/staff/ParkingALPRTerminal';
+import CashierVaultReconciliation from './pages/staff/CashierVaultReconciliation';
+import FoodCourtKitchenTelemetry from './pages/staff/FoodCourtKitchenTelemetry';
+import ValetKeyTerminal from './pages/staff/ValetKeyTerminal';
+
+// CCTV Security Matrix & Guard Tour Operations
+import CCTVCommandMatrix from './pages/operations/CCTVCommandMatrix';
+import GuardPatrolDispatch from './pages/operations/GuardPatrolDispatch';
+import HousekeepingAuditTerminal from './pages/operations/HousekeepingAuditTerminal';
+
+// Customer Digital Gift Cards & Cross-Shopping AI
+import DigitalGiftCardsHub from './pages/customer/DigitalGiftCardsHub';
+import TenantFootfallConversionDeepDive from './pages/analytics/TenantFootfallConversionDeepDive';
+
+// Subterranean Dock Logistics, Vertical Transport & 3D Wayfinding
+import DockLoadingManagement from './pages/operations/DockLoadingManagement';
+import EscalatorElevatorVerticalTransport from './pages/operations/EscalatorElevatorVerticalTransport';
+import Interactive3DWayfinding from './pages/public/Interactive3DWayfinding';
+import VirtualMallConciergeAI from './pages/customer/VirtualMallConciergeAI';
+import SecurityIncidentCommandWorkbench from './pages/staff/SecurityIncidentCommandWorkbench';
+
+// DOOH Signage, Fit-Out Permits, Lost & Found, and Executive ESG
+import DigitalSignageAdManager from './pages/operations/DigitalSignageAdManager';
+import TenantFitOutPermitsHub from './pages/operations/TenantFitOutPermitsHub';
+import ShopperLostAndFoundHub from './pages/customer/ShopperLostAndFoundHub';
+import ExecutiveESGReporting from './pages/manager/ExecutiveESGReporting';
+
+// Facilities Asset Lifecycle, Ultrasonic Parking Guidance & VIP Salons
+import FacilitiesAssetLifecycleHub from './pages/operations/FacilitiesAssetLifecycleHub';
+import ParkingUltrasonicSensorsHub from './pages/operations/ParkingUltrasonicSensorsHub';
+import PrivateVIPSalonSuites from './pages/customer/PrivateVIPSalonSuites';
+
+// Hydrological Utilities SCADA & Thermal Pickup Lockers
+import WaterUtilityInfrastructureHub from './pages/operations/WaterUtilityInfrastructureHub';
+import ShopperSmartValetLockerPickup from './pages/customer/ShopperSmartValetLockerPickup';
+
+// CineMax IMAX Multiplex & Projection Telemetry
+import CinemaBoxOfficeMultiplex from './pages/customer/CinemaBoxOfficeMultiplex';
+import CinemaProjectionBoothTelemetry from './pages/operations/CinemaProjectionBoothTelemetry';
+
+// Telecom 5G DAS & Enterprise WAN Telemetry
+import TelecomNetworkInfrastructureHub from './pages/operations/TelecomNetworkInfrastructureHub';
+
+// Spatial Architectural Audio Tour & Acoustic Soundscapes
+import MallCuratedAudioWalk from './pages/customer/MallCuratedAudioWalk';
+
+// Interactive Celebratory Gift Registry & Wishlist
+import MallInteractiveGiftRegistry from './pages/customer/MallInteractiveGiftRegistry';
+
+// Main Public Layout wrapper
+function MainLayout() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#171717] dark:bg-[#171717] text-[#F5F5F5] selection:bg-[#C9A227] selection:text-black transition-colors duration-200">
+      <Header />
+      <Navbar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+      <ToastContainer />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <StoreDataProvider>
+          <MallOperationsProvider>
+            <CartProvider>
+              <WishlistProvider>
+                <OrderProvider>
+                  <NotificationProvider>
+                    <ReviewProvider>
+                      <BrowserRouter>
+                        <Routes>
+                          {/* All routes inside MainLayout */}
+                          <Route element={<MainLayout />}>
+                            {/* Public Store Pages */}
+                            <Route path="/" element={<Home />} />
+                            <Route path="/about" element={<About />} />
+                            <Route path="/stores" element={<Stores />} />
+                            <Route path="/stores/:storeId" element={<StoreDetails />} />
+                            <Route path="/categories" element={<Categories />} />
+                            <Route path="/products" element={<Products />} />
+                            <Route path="/products/:productId" element={<ProductDetails />} />
+                            <Route path="/offers" element={<Offers />} />
+                            <Route path="/events" element={<Events />} />
+                            <Route path="/floor-directory" element={<FloorDirectory />} />
+                            <Route path="/mall-directory" element={<MallDirectory />} />
+                            <Route path="/parking" element={<Parking />} />
+                            <Route path="/food-court" element={<FoodCourt />} />
+                            <Route path="/entertainment" element={<Entertainment />} />
+                            <Route path="/contact" element={<Contact />} />
+                            <Route path="/faq" element={<FAQ />} />
+                            <Route path="/help-center" element={<HelpCenter />} />
+                            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                            <Route path="/terms-conditions" element={<TermsConditions />} />
+
+                            {/* Common Authentication Pages */}
+                            <Route path="/login" element={<Login />} />
+                            <Route path="/register" element={<Register />} />
+                            <Route path="/forgot-password" element={<ForgotPassword />} />
+                            <Route path="/reset-password" element={<ResetPassword />} />
+                            <Route path="/email-verification" element={<EmailVerification />} />
+                            <Route path="/change-password" element={<ChangePassword />} />
+
+                            {/* Standalone Customer Checkout Funnel */}
+                            <Route path="/customer/cart" element={<CustomerCart />} />
+                            <Route path="/customer/checkout" element={<CustomerCheckout />} />
+                            <Route path="/customer/orders/confirmation/:orderId" element={<OrderConfirmation />} />
+
+                            {/* 1. CUSTOMER PORTAL (Role-Protected) */}
+                            <Route element={<ProtectedRoute allowedRoles={['customer', 'manager', 'ceo', 'admin']} />}>
+                              <Route path="/customer" element={<CustomerLayout />}>
+                                <Route index element={<CustomerDashboard />} />
+                                <Route path="profile" element={<CustomerProfile />} />
+                                <Route path="addresses" element={<CustomerAddresses />} />
+                                <Route path="wishlist" element={<CustomerWishlist />} />
+                                <Route path="orders" element={<CustomerOrders />} />
+                                <Route path="orders/:orderId" element={<CustomerOrderDetails />} />
+                                <Route path="orders/:orderId/track" element={<CustomerOrderTracking />} />
+                                <Route path="reviews" element={<CustomerReviews />} />
+                                <Route path="notifications" element={<CustomerNotifications />} />
+                                <Route path="coupons" element={<CustomerCoupons />} />
+                                <Route path="payments" element={<CustomerPayments />} />
+                                <Route path="parking" element={<CustomerParking />} />
+                                <Route path="food-court" element={<CustomerFoodCourt />} />
+                                <Route path="entertainment" element={<CustomerEntertainment />} />
+                                <Route path="events" element={<CustomerEvents />} />
+                                <Route path="services" element={<CustomerMallServices />} />
+                                <Route path="vip-shopper" element={<VIPPersonalShopper />} />
+                                <Route path="click-and-collect" element={<ClickAndCollectHub />} />
+                                <Route path="rewards-playground" element={<MallRewardsPlayground />} />
+                              </Route>
+                            </Route>
+
+                            {/* 2. DEPARTMENT-SPECIFIC STAFF PORTALS (Role-Protected) */}
+                            <Route element={<StaffLayout />}>
+                              {/* Store Sales Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['store_sales', 'employee', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/store" element={<StoreSalesStaffDashboard />} />
+                              </Route>
+
+                              {/* Cashier / Counter Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['cashier', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/cashier" element={<CashierStaffDashboard />} />
+                              </Route>
+
+                              {/* Parking Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['parking_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/parking" element={<ParkingStaffDashboard />} />
+                              </Route>
+
+                              {/* Food Court Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['foodcourt_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/foodcourt" element={<FoodCourtStaffDashboard />} />
+                              </Route>
+
+                              {/* Cinema Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['cinema_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/cinema" element={<CinemaStaffDashboard />} />
+                              </Route>
+
+                              {/* Event Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['event_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/event" element={<EventStaffDashboard />} />
+                              </Route>
+
+                              {/* Inventory Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['inventory_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/inventory" element={<InventoryStaffDashboard />} />
+                              </Route>
+
+                              {/* Housekeeping Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['housekeeping_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/housekeeping" element={<HousekeepingStaffDashboard />} />
+                              </Route>
+
+                              {/* Maintenance Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['maintenance_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/maintenance" element={<MaintenanceStaffDashboard />} />
+                              </Route>
+
+                              {/* Security Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['security_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/security" element={<SecurityStaffDashboard />} />
+                              </Route>
+
+                              {/* Customer Support Staff */}
+                              <Route element={<ProtectedRoute allowedRoles={['support_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/support" element={<CustomerSupportStaffDashboard />} />
+                              </Route>
+
+                              {/* Specialized Staff Terminals */}
+                              <Route element={<ProtectedRoute allowedRoles={['parking_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/parking-alpr" element={<ParkingALPRTerminal />} />
+                              </Route>
+                              <Route element={<ProtectedRoute allowedRoles={['cashier', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/cashier-vault" element={<CashierVaultReconciliation />} />
+                              </Route>
+                              <Route element={<ProtectedRoute allowedRoles={['foodcourt_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/kitchen-telemetry" element={<FoodCourtKitchenTelemetry />} />
+                              </Route>
+                              <Route element={<ProtectedRoute allowedRoles={['parking_staff', 'manager', 'ceo', 'admin']} />}>
+                                <Route path="/staff/valet-keys" element={<ValetKeyTerminal />} />
+                              </Route>
+                            </Route>
+
+                            {/* Backward-compatibility for /employee */}
+                            <Route path="/employee/*" element={<Navigate to="/staff/store" replace />} />
+
+                            {/* 3. MANAGER PORTAL (Role-Protected) */}
+                            <Route element={<ProtectedRoute allowedRoles={['manager', 'ceo', 'admin']} />}>
+                              <Route path="/manager" element={<ManagerLayout />}>
+                                <Route index element={<ManagerDashboard />} />
+                                <Route path="financial" element={<ManagerFinancial />} />
+                                <Route path="revenue" element={<ManagerRevenue />} />
+                                <Route path="sales" element={<ManagerSales />} />
+                                <Route path="employees" element={<ManagerEmployees />} />
+                                <Route path="attendance" element={<ManagerAttendance />} />
+                                <Route path="shifts" element={<ManagerShifts />} />
+                                <Route path="stores" element={<ManagerStores />} />
+                                <Route path="inventory" element={<ManagerInventory />} />
+                                <Route path="customers" element={<ManagerCustomers />} />
+                                <Route path="transactions" element={<ManagerTransactions />} />
+                                <Route path="offers" element={<ManagerOffers />} />
+                                <Route path="reports" element={<ManagerReports />} />
+                                <Route path="analytics" element={<ManagerAnalytics />} />
+                                <Route path="settings" element={<ManagerSettings />} />
+                                <Route path="leasing" element={<TenantLeasingHub />} />
+                                <Route path="compliance-audits" element={<StoreAuditCompliance />} />
+                              </Route>
+                            </Route>
+
+                            {/* 4. CEO PORTAL (Role-Protected) */}
+                            <Route element={<ProtectedRoute allowedRoles={['ceo']} />}>
+                              <Route path="/ceo" element={<CEOLayout />}>
+                                <Route index element={<CEODashboard />} />
+                                <Route path="business" element={<CEOBusinessOverview />} />
+                                <Route path="financial" element={<CEOFinancialPerformance />} />
+                                <Route path="revenue" element={<CEORevenueAnalytics />} />
+                                <Route path="profit-loss" element={<CEOProfitLoss />} />
+                                <Route path="store-performance" element={<CEOStorePerformance />} />
+                                <Route path="employee-performance" element={<CEOEmployeePerformance />} />
+                                <Route path="customer-analytics" element={<CEOCustomerAnalytics />} />
+                                <Route path="sales-analytics" element={<CEOSalesAnalytics />} />
+                                <Route path="growth" element={<CEOGrowthAnalytics />} />
+                                <Route path="reports" element={<CEOReports />} />
+                                <Route path="strategic" element={<CEOStrategicInsights />} />
+                                <Route path="settings" element={<CEOSettings />} />
+                              </Route>
+                            </Route>
+
+                            {/* 5. ENTERPRISE OPERATIONS, BMS & EMERGENCY (Staff/Manager/CEO Access) */}
+                            <Route element={<ProtectedRoute allowedRoles={['maintenance_staff', 'security_staff', 'housekeeping_staff', 'inventory_staff', 'manager', 'ceo', 'admin']} />}>
+                              <Route path="/operations/energy-grid" element={<SmartEnergyGrid />} />
+                              <Route path="/operations/bms-sensors" element={<BuildingManagementHub />} />
+                              <Route path="/operations/emergency-command" element={<EmergencyCommandCenter />} />
+                              <Route path="/operations/cctv-matrix" element={<CCTVCommandMatrix />} />
+                              <Route path="/operations/guard-patrol" element={<GuardPatrolDispatch />} />
+                              <Route path="/operations/housekeeping-audit" element={<HousekeepingAuditTerminal />} />
+                              <Route path="/operations/dock-loading" element={<DockLoadingManagement />} />
+                              <Route path="/operations/vertical-transport" element={<EscalatorElevatorVerticalTransport />} />
+                              <Route path="/operations/signage-ads" element={<DigitalSignageAdManager />} />
+                              <Route path="/operations/fitout-permits" element={<TenantFitOutPermitsHub />} />
+                              <Route path="/operations/facilities-assets" element={<FacilitiesAssetLifecycleHub />} />
+                              <Route path="/operations/parking-guidance" element={<ParkingUltrasonicSensorsHub />} />
+                              <Route path="/operations/water-utility" element={<WaterUtilityInfrastructureHub />} />
+                              <Route path="/operations/cinema-projection" element={<CinemaProjectionBoothTelemetry />} />
+                              <Route path="/operations/telecom-network" element={<TelecomNetworkInfrastructureHub />} />
+                            </Route>
+
+                            {/* 6. FINANCIAL ACCOUNTING & PROCUREMENT (Finance/Manager/CEO Access) */}
+                            <Route element={<ProtectedRoute allowedRoles={['manager', 'ceo', 'admin', 'cashier']} />}>
+                              <Route path="/finance/accounting-ledger" element={<MallAccountingHub />} />
+                              <Route path="/finance/procurement" element={<VendorProcurementHub />} />
+                            </Route>
+
+                            {/* 7. SPATIAL DENSITY HEATMAP & PREDICTIVE FORECASTING */}
+                            <Route element={<ProtectedRoute allowedRoles={['manager', 'ceo', 'admin']} />}>
+                              <Route path="/analytics/footfall-heatmap" element={<MallFootfallHeatmap />} />
+                              <Route path="/analytics/predictive-forecasting" element={<PredictiveTenantForecasting />} />
+                              <Route path="/analytics/tenant-affinity" element={<TenantFootfallConversionDeepDive />} />
+                              <Route path="/analytics/esg" element={<ExecutiveESGReporting />} />
+                            </Route>
+
+                            {/* Specialized Security Staff Workbench */}
+                            <Route element={<ProtectedRoute allowedRoles={['security_staff', 'manager', 'ceo', 'admin']} />}>
+                              <Route path="/staff/security-workbench" element={<SecurityIncidentCommandWorkbench />} />
+                            </Route>
+
+                            {/* Public shortcuts for VIP Experience, Gift Cards, 3D Wayfinding, Lost & Found, Lockers, Cinema & Concierge */}
+                            <Route path="/vip-shopper" element={<VIPPersonalShopper />} />
+                            <Route path="/click-and-collect" element={<ClickAndCollectHub />} />
+                            <Route path="/rewards-playground" element={<MallRewardsPlayground />} />
+                            <Route path="/gift-cards" element={<DigitalGiftCardsHub />} />
+                            <Route path="/customer/gift-cards" element={<DigitalGiftCardsHub />} />
+                            <Route path="/wayfinding" element={<Interactive3DWayfinding />} />
+                            <Route path="/concierge-ai" element={<VirtualMallConciergeAI />} />
+                            <Route path="/customer/concierge-ai" element={<VirtualMallConciergeAI />} />
+                            <Route path="/lost-and-found" element={<ShopperLostAndFoundHub />} />
+                            <Route path="/customer/lost-and-found" element={<ShopperLostAndFoundHub />} />
+                            <Route path="/vip-salons" element={<PrivateVIPSalonSuites />} />
+                            <Route path="/customer/vip-salons" element={<PrivateVIPSalonSuites />} />
+                            <Route path="/smart-lockers" element={<ShopperSmartValetLockerPickup />} />
+                            <Route path="/customer/smart-lockers" element={<ShopperSmartValetLockerPickup />} />
+                            <Route path="/cinema" element={<CinemaBoxOfficeMultiplex />} />
+                            <Route path="/customer/cinema" element={<CinemaBoxOfficeMultiplex />} />
+                            <Route path="/audio-tour" element={<MallCuratedAudioWalk />} />
+                            <Route path="/customer/audio-tour" element={<MallCuratedAudioWalk />} />
+                            <Route path="/registry" element={<MallInteractiveGiftRegistry />} />
+                            <Route path="/customer/registry" element={<MallInteractiveGiftRegistry />} />
+                          </Route>
+
+                          {/* Fallback */}
+                          <Route path="*" element={<Navigate to="/" replace />} />
+                        </Routes>
+                      </BrowserRouter>
+                    </ReviewProvider>
+                  </NotificationProvider>
+                </OrderProvider>
+              </WishlistProvider>
+            </CartProvider>
+          </MallOperationsProvider>
+        </StoreDataProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
