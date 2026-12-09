@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Store, Lock, Mail, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
+import { getLandingRouteForRole } from '../../utils/rbac';
 
 export default function Login() {
   const { login } = useAuth();
@@ -25,42 +26,9 @@ export default function Login() {
 
       if (res.success) {
         showToast(`Welcome back, ${res.user.name}!`, 'success', 'Sign In Successful');
-
-        const role = res.role;
-        // Automatic redirection based on internally identified department role
-        if (role === 'customer') {
-          navigate('/customer');
-        } else if (role === 'store_sales') {
-          navigate('/staff/store');
-        } else if (role === 'cashier') {
-          navigate('/staff/cashier');
-        } else if (role === 'parking_staff') {
-          navigate('/staff/parking');
-        } else if (role === 'foodcourt_staff') {
-          navigate('/staff/foodcourt');
-        } else if (role === 'cinema_staff') {
-          navigate('/staff/cinema');
-        } else if (role === 'event_staff') {
-          navigate('/staff/event');
-        } else if (role === 'inventory_staff') {
-          navigate('/staff/inventory');
-        } else if (role === 'housekeeping_staff') {
-          navigate('/staff/housekeeping');
-        } else if (role === 'maintenance_staff') {
-          navigate('/staff/maintenance');
-        } else if (role === 'security_staff') {
-          navigate('/staff/security');
-        } else if (role === 'support_staff') {
-          navigate('/staff/support');
-        } else if (role === 'manager' || role === 'admin') {
-          navigate('/manager');
-        } else if (role === 'ceo') {
-          navigate('/ceo');
-        } else {
-          navigate('/customer');
-        }
+        navigate(getLandingRouteForRole(res.role));
       } else {
-        showToast('Invalid email or password.', 'error', 'Authentication Failed');
+        showToast(res.message || 'Invalid email or password.', 'error', 'Authentication Failed');
       }
     }, 400);
   };
