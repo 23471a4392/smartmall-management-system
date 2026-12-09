@@ -3,6 +3,7 @@ import { Lock, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
+import PasswordStrengthMeter from '../../components/common/PasswordStrengthMeter';
 
 export default function ChangePassword() {
   const { changePassword } = useAuth();
@@ -77,16 +78,17 @@ export default function ChangePassword() {
             </label>
             <div className="relative">
               <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="password"
-                required
-                placeholder="At least 6 characters"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white outline-none focus:border-primary-500"
-              />
+                <input
+                  type="password"
+                  required
+                  placeholder="At least 6 characters"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white outline-none focus:border-primary-500"
+                />
+              </div>
+              <PasswordStrengthMeter password={newPassword} />
             </div>
-          </div>
 
           <div>
             <label className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider block mb-1">
