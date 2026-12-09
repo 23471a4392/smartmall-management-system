@@ -3,6 +3,9 @@
  * Ticket Lifecycle, Electronic Key Cabinet, 8-Point Damage Inspection & Runner Dispatch
  */
 
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage.js';
+import { isValidLicensePlate } from '../utils/validators.js';
+
 export const VALET_STATUSES = {
   RECEIVED: 'Vehicle Checked In',
   PARKED: 'Key Staged in Safe',
@@ -69,26 +72,32 @@ class ValetParkingService {
   }
 
   init() {
-    if (!localStorage.getItem(this.storageKey)) {
-      localStorage.setItem(this.storageKey, JSON.stringify(INITIAL_VALET_TICKETS));
+    const existing = readStorageJSON(this.storageKey, null);
+    if (!Array.isArray(existing) || existing.length === 0) {
+      writeStorageJSON(this.storageKey, INITIAL_VALET_TICKETS);
     }
   }
 
   getValetTickets() {
-    try {
-      const data = localStorage.getItem(this.storageKey);
-      return data ? JSON.parse(data) : INITIAL_VALET_TICKETS;
-    } catch (e) {
-      console.error('Error fetching valet tickets', e);
-      return INITIAL_VALET_TICKETS;
-    }
+    const data = readStorageJSON(this.storageKey, INITIAL_VALET_TICKETS);
+    return Array.isArray(data) ? data : INITIAL_VALET_TICKETS;
   }
 
   saveValetTickets(tickets) {
-    localStorage.setItem(this.storageKey, JSON.stringify(tickets));
+    return writeStorageJSON(this.storageKey, Array.isArray(tickets) ? tickets : []);
   }
 
   intakeVehicle({ customerName, phone, vehicleModel, licensePlate, inspectionNotes = '' }) {
+    const trimmedName = String(customerName || '').trim();
+    const trimmedModel = String(vehicleModel || '').trim();
+    const normalizedPlate = String(licensePlate || '').trim().toUpperCase();
+
+    if (!trimmedName) throw new Error('Customer name is required for valet check-in');
+    if (!trimmedModel) throw new Error('Vehicle model is required for valet check-in');
+    if (!isValidLicensePlate(normalizedPlate)) {
+      throw new Error(`Invalid license plate format: "${licensePlate}"`);
+    }
+
     const tickets = this.getValetTickets();
     const newNumber = `VLT-${Math.floor(8000 + Math.random() * 1999)}`;
     const newPeg = `PEG-B1-${Math.floor(10 + Math.random() * 89)}`;
@@ -96,10 +105,10 @@ class ValetParkingService {
 
     const newTicket = {
       ticketNumber: newNumber,
-      customerName,
+      customerName: trimmedName,
       phone: phone || '+1 (555) 000-0000',
-      vehicleModel,
-      licensePlate: licensePlate.toUpperCase(),
+      vehicleModel: trimmedModel,
+      licensePlate: normalizedPlate,
       keyPegNumber: newPeg,
       bayAssigned: newBay,
       checkInTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -116,53 +125,51 @@ class ValetParkingService {
     return newTicket;
   }
 
-  requestRetrieval(ticketNumber) {
+  _updateTicket(ticketNumber, patch) {
     const tickets = this.getValetTickets();
+    let target = null;
     const updated = tickets.map((t) => {
       if (t.ticketNumber === ticketNumber) {
-        return {
-          ...t,
-          status: VALET_STATUSES.RETRIEVAL_REQUESTED,
-          estimatedRetrievalTime: '4 Minutes (Runner Dispatched)'
-        };
+        target = { ...t, ...patch };
+        return target;
       }
       return t;
     });
+    if (target) {
+      this.saveValetTickets(updated);
+    }
+    return target;
+  }
 
-    this.saveValetTickets(updated);
-    return updated.find((t) => t.ticketNumber === ticketNumber);
+  requestRetrieval(ticketNumber) {
+    return this._updateTicket(ticketNumber, {
+      status: VALET_STATUSES.RETRIEVAL_REQUESTED,
+      estimatedRetrievalTime: '4 Minutes (Runner Dispatched)'
+    });
   }
 
   markAtCurbside(ticketNumber) {
-    const tickets = this.getValetTickets();
-    const updated = tickets.map((t) => {
-      if (t.ticketNumber === ticketNumber) {
-        return {
-          ...t,
-          status: VALET_STATUSES.AT_CURBSIDE
-        };
-      }
-      return t;
+    return this._updateTicket(ticketNumber, {
+      status: VALET_STATUSES.AT_CURBSIDE
     });
-
-    this.saveValetTickets(updated);
-    return updated.find((t) => t.ticketNumber === ticketNumber);
   }
 
   completeHandover(ticketNumber) {
-    const tickets = this.getValetTickets();
-    const updated = tickets.map((t) => {
-      if (t.ticketNumber === ticketNumber) {
-        return {
-          ...t,
-          status: VALET_STATUSES.COMPLETED
-        };
-      }
-      return t;
+    return this._updateTicket(ticketNumber, {
+      status: VALET_STATUSES.COMPLETED
     });
+  }
 
-    this.saveValetTickets(updated);
-    return updated.find((t) => t.ticketNumber === ticketNumber);
+  getValetSummary() {
+    const tickets = this.getValetTickets();
+    return {
+      totalTickets: tickets.length,
+      parkedCount: tickets.filter((t) => t.status === VALET_STATUSES.PARKED).length,
+      retrievalCount: tickets.filter((t) => t.status === VALET_STATUSES.RETRIEVAL_REQUESTED).length,
+      curbsideCount: tickets.filter((t) => t.status === VALET_STATUSES.AT_CURBSIDE).length,
+      completedCount: tickets.filter((t) => t.status === VALET_STATUSES.COMPLETED).length,
+      totalFeeRevenue: Number(tickets.reduce((sum, t) => sum + Number(t.fee || 0), 0).toFixed(2))
+    };
   }
 }
 
