@@ -65,11 +65,14 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="bg-[#121212] text-[#F5F5F5] text-xs font-medium border-b border-[#282828] relative z-30">
+    <nav aria-label="Main navigation" className="bg-[#121212] text-[#F5F5F5] text-xs font-medium border-b border-[#282828] relative z-30">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-3 h-10">
         {/* Left: Compact Browse Categories Button - Luxury Charcoal & Gold Accent */}
         <div className="relative shrink-0">
           <button
+            type="button"
+            aria-expanded={showCategoryMegaMenu}
+            aria-haspopup="true"
             onMouseEnter={() => setShowCategoryMegaMenu(true)}
             onClick={() => setShowCategoryMegaMenu(!showCategoryMegaMenu)}
             className="flex items-center gap-1.5 bg-[#242424] hover:bg-[#2B2B2B] text-[#F5F5F5] hover:text-[#D4AF37] px-2.5 py-1.5 rounded-lg font-semibold transition tracking-wider uppercase text-[10px] border border-[#C9A227]/30 hover:border-[#D4AF37]/60"
@@ -176,6 +179,9 @@ export default function Navbar() {
         {/* Mobile Hamburger Button */}
         <div className="xl:hidden flex items-center py-1">
           <button
+            type="button"
+            aria-label={showMobileMenu ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={showMobileMenu}
             onClick={() => setShowMobileMenu(!showMobileMenu)}
             className="p-1 rounded-md text-[#B8B8B8] hover:text-[#F5F5F5] hover:bg-[#242424]"
           >

@@ -8,7 +8,12 @@ export default function ToastContainer() {
   if (!toasts || toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    <div
+      role="region"
+      aria-live="polite"
+      aria-label="Status notifications"
+      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"
+    >
       {toasts.map((toast) => {
         const isSuccess = toast.type === 'success';
         const isError = toast.type === 'error';
@@ -44,6 +49,8 @@ export default function ToastContainer() {
             </div>
 
             <button
+              type="button"
+              aria-label="Dismiss notification"
               onClick={() => removeToast(toast.id)}
               className="shrink-0 p-1 hover:bg-white/10 rounded-lg text-white/60 hover:text-white transition"
             >
