@@ -1,18 +1,19 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useCart } from './CartContext';
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage';
 
 const WishlistContext = createContext();
 
 export function WishlistProvider({ children }) {
   const [wishlistItems, setWishlistItems] = useState(() => {
-    const saved = localStorage.getItem('smartmall_wishlist');
-    return saved ? JSON.parse(saved) : [];
+    const saved = readStorageJSON('smartmall_wishlist', []);
+    return Array.isArray(saved) ? saved : [];
   });
 
   const { addToCart } = useCart();
 
   useEffect(() => {
-    localStorage.setItem('smartmall_wishlist', JSON.stringify(wishlistItems));
+    writeStorageJSON('smartmall_wishlist', wishlistItems);
   }, [wishlistItems]);
 
   const addToWishlist = (product) => {

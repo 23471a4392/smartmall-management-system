@@ -1,16 +1,17 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getAllReviews } from '../data/initialReviews';
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage';
 
 const ReviewContext = createContext();
 
 export function ReviewProvider({ children }) {
   const [reviews, setReviews] = useState(() => {
-    const saved = localStorage.getItem('smartmall_reviews_db');
-    return saved ? JSON.parse(saved) : getAllReviews();
+    const saved = readStorageJSON('smartmall_reviews_db', null);
+    return Array.isArray(saved) ? saved : getAllReviews();
   });
 
   useEffect(() => {
-    localStorage.setItem('smartmall_reviews_db', JSON.stringify(reviews));
+    writeStorageJSON('smartmall_reviews_db', reviews);
   }, [reviews]);
 
   const addReview = (reviewData) => {

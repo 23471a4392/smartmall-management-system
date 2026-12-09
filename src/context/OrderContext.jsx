@@ -1,16 +1,17 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getAllOrders } from '../data/initialOrders';
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage';
 
 const OrderContext = createContext();
 
 export function OrderProvider({ children }) {
   const [orders, setOrders] = useState(() => {
-    const saved = localStorage.getItem('smartmall_orders_db');
-    return saved ? JSON.parse(saved) : getAllOrders();
+    const saved = readStorageJSON('smartmall_orders_db', null);
+    return Array.isArray(saved) ? saved : getAllOrders();
   });
 
   useEffect(() => {
-    localStorage.setItem('smartmall_orders_db', JSON.stringify(orders));
+    writeStorageJSON('smartmall_orders_db', orders);
   }, [orders]);
 
   // Create order from checkout

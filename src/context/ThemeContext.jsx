@@ -1,19 +1,20 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { readStorageJSON, writeStorageJSON, readStorageString, writeStorageString } from '../utils/safeStorage';
 
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('smartmall_dark_mode');
-    return saved !== null ? JSON.parse(saved) : true;
+    const saved = readStorageJSON('smartmall_dark_mode', null);
+    return typeof saved === 'boolean' ? saved : true;
   });
 
   const [currency, setCurrency] = useState(() => {
-    return localStorage.getItem('smartmall_currency') || 'USD';
+    return readStorageString('smartmall_currency', 'USD') || 'USD';
   });
 
   useEffect(() => {
-    localStorage.setItem('smartmall_dark_mode', JSON.stringify(darkMode));
+    writeStorageJSON('smartmall_dark_mode', darkMode);
     if (darkMode) {
       document.documentElement.classList.add('dark');
     } else {
@@ -22,7 +23,7 @@ export function ThemeProvider({ children }) {
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_currency', currency);
+    writeStorageString('smartmall_currency', currency);
   }, [currency]);
 
   const toggleDarkMode = () => setDarkMode(prev => !prev);

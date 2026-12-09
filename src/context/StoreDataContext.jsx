@@ -12,129 +12,130 @@ import {
   initialEventsList
 } from '../data/initialMallData';
 import { initialAuditLogs, initialWebsiteSettings } from '../data/initialLogs';
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage';
 
 const StoreDataContext = createContext();
 
 export function StoreDataProvider({ children }) {
   // Products state
   const [products, setProducts] = useState(() => {
-    const saved = localStorage.getItem('smartmall_products_db');
-    return saved ? JSON.parse(saved) : getAllProducts();
+    const saved = readStorageJSON('smartmall_products_db', null);
+    return Array.isArray(saved) ? saved : getAllProducts();
   });
 
   // Stores state
   const [stores, setStores] = useState(() => {
-    const saved = localStorage.getItem('smartmall_stores_db');
-    return saved ? JSON.parse(saved) : initialStores;
+    const saved = readStorageJSON('smartmall_stores_db', null);
+    return Array.isArray(saved) ? saved : initialStores;
   });
 
   // Categories state
   const [categories, setCategories] = useState(() => {
-    const saved = localStorage.getItem('smartmall_categories_db');
-    return saved ? JSON.parse(saved) : initialCategories;
+    const saved = readStorageJSON('smartmall_categories_db', null);
+    return Array.isArray(saved) ? saved : initialCategories;
   });
 
   // Offers state
   const [offers, setOffers] = useState(() => {
-    const saved = localStorage.getItem('smartmall_offers_db');
-    return saved ? JSON.parse(saved) : getAllOffers();
+    const saved = readStorageJSON('smartmall_offers_db', null);
+    return Array.isArray(saved) ? saved : getAllOffers();
   });
 
   // Coupons state
   const [coupons, setCoupons] = useState(() => {
-    const saved = localStorage.getItem('smartmall_coupons_db');
-    return saved ? JSON.parse(saved) : initialCoupons;
+    const saved = readStorageJSON('smartmall_coupons_db', null);
+    return Array.isArray(saved) ? saved : initialCoupons;
   });
 
   // Mall Floors state
   const [floors, setFloors] = useState(() => {
-    const saved = localStorage.getItem('smartmall_floors_db');
-    return saved ? JSON.parse(saved) : initialFloorsData;
+    const saved = readStorageJSON('smartmall_floors_db', null);
+    return Array.isArray(saved) ? saved : initialFloorsData;
   });
 
   // Parking Zones state
   const [parkingZones, setParkingZones] = useState(() => {
-    const saved = localStorage.getItem('smartmall_parking_db');
-    return saved ? JSON.parse(saved) : initialParkingZones;
+    const saved = readStorageJSON('smartmall_parking_db', null);
+    return Array.isArray(saved) ? saved : initialParkingZones;
   });
 
   // Food Court Eateries state
   const [foodCourt, setFoodCourt] = useState(() => {
-    const saved = localStorage.getItem('smartmall_foodcourt_db');
-    return saved ? JSON.parse(saved) : initialFoodCourtEateries;
+    const saved = readStorageJSON('smartmall_foodcourt_db', null);
+    return Array.isArray(saved) ? saved : initialFoodCourtEateries;
   });
 
   // Movies state
   const [movies, setMovies] = useState(() => {
-    const saved = localStorage.getItem('smartmall_movies_db');
-    return saved ? JSON.parse(saved) : initialMoviesList;
+    const saved = readStorageJSON('smartmall_movies_db', null);
+    return Array.isArray(saved) ? saved : initialMoviesList;
   });
 
   // Events state
   const [events, setEvents] = useState(() => {
-    const saved = localStorage.getItem('smartmall_events_db');
-    return saved ? JSON.parse(saved) : initialEventsList;
+    const saved = readStorageJSON('smartmall_events_db', null);
+    return Array.isArray(saved) ? saved : initialEventsList;
   });
 
   // Audit Logs state
   const [auditLogs, setAuditLogs] = useState(() => {
-    const saved = localStorage.getItem('smartmall_audit_logs');
-    return saved ? JSON.parse(saved) : initialAuditLogs;
+    const saved = readStorageJSON('smartmall_audit_logs', null);
+    return Array.isArray(saved) ? saved : initialAuditLogs;
   });
 
   // Website Settings state
   const [settings, setSettings] = useState(() => {
-    const saved = localStorage.getItem('smartmall_settings');
-    return saved ? JSON.parse(saved) : initialWebsiteSettings;
+    const saved = readStorageJSON('smartmall_settings', null);
+    return saved && typeof saved === 'object' ? saved : initialWebsiteSettings;
   });
 
   // LocalStorage synchronizers
   useEffect(() => {
-    localStorage.setItem('smartmall_products_db', JSON.stringify(products));
+    writeStorageJSON('smartmall_products_db', products);
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_stores_db', JSON.stringify(stores));
+    writeStorageJSON('smartmall_stores_db', stores);
   }, [stores]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_categories_db', JSON.stringify(categories));
+    writeStorageJSON('smartmall_categories_db', categories);
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_offers_db', JSON.stringify(offers));
+    writeStorageJSON('smartmall_offers_db', offers);
   }, [offers]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_coupons_db', JSON.stringify(coupons));
+    writeStorageJSON('smartmall_coupons_db', coupons);
   }, [coupons]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_floors_db', JSON.stringify(floors));
+    writeStorageJSON('smartmall_floors_db', floors);
   }, [floors]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_parking_db', JSON.stringify(parkingZones));
+    writeStorageJSON('smartmall_parking_db', parkingZones);
   }, [parkingZones]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_foodcourt_db', JSON.stringify(foodCourt));
+    writeStorageJSON('smartmall_foodcourt_db', foodCourt);
   }, [foodCourt]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_movies_db', JSON.stringify(movies));
+    writeStorageJSON('smartmall_movies_db', movies);
   }, [movies]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_events_db', JSON.stringify(events));
+    writeStorageJSON('smartmall_events_db', events);
   }, [events]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_audit_logs', JSON.stringify(auditLogs));
+    writeStorageJSON('smartmall_audit_logs', auditLogs);
   }, [auditLogs]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_settings', JSON.stringify(settings));
+    writeStorageJSON('smartmall_settings', settings);
   }, [settings]);
 
   // Log action helper

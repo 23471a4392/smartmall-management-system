@@ -1,30 +1,30 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { initialCoupons } from '../data/initialCoupons';
+import { readStorageJSON, writeStorageJSON, removeStorageItem } from '../utils/safeStorage';
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
-    const saved = localStorage.getItem('smartmall_cart_items');
-    return saved ? JSON.parse(saved) : [];
+    const saved = readStorageJSON('smartmall_cart_items', []);
+    return Array.isArray(saved) ? saved : [];
   });
 
   const [appliedCoupon, setAppliedCoupon] = useState(() => {
-    const saved = localStorage.getItem('smartmall_applied_coupon');
-    return saved ? JSON.parse(saved) : null;
+    return readStorageJSON('smartmall_applied_coupon', null);
   });
 
   const [deliveryType, setDeliveryType] = useState('standard'); // 'standard' | 'express' | 'pickup'
 
   useEffect(() => {
-    localStorage.setItem('smartmall_cart_items', JSON.stringify(cartItems));
+    writeStorageJSON('smartmall_cart_items', cartItems);
   }, [cartItems]);
 
   useEffect(() => {
     if (appliedCoupon) {
-      localStorage.setItem('smartmall_applied_coupon', JSON.stringify(appliedCoupon));
+      writeStorageJSON('smartmall_applied_coupon', appliedCoupon);
     } else {
-      localStorage.removeItem('smartmall_applied_coupon');
+      removeStorageItem('smartmall_applied_coupon');
     }
   }, [appliedCoupon]);
 
