@@ -17,6 +17,7 @@ import QuickViewModal from '../../components/product/QuickViewModal';
 import Pagination from '../../components/common/Pagination';
 import EmptyState from '../../components/common/EmptyState';
 import { useStoreData } from '../../context/StoreDataContext';
+import { filterAndSortProducts } from '../../utils/searchIndex';
 
 export default function Products() {
   const { products, categories, stores } = useStoreData();
@@ -50,49 +51,16 @@ export default function Products() {
 
   // Multi-faceted filtering & sorting logic
   const filteredProducts = useMemo(() => {
-    return products
-      .filter((p) => {
-        const matchesSearch =
-          searchQuery === '' ||
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.store.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (p.tags && p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase())));
-
-        const matchesCategory =
-          selectedCategory === 'all' ||
-          p.category === selectedCategory ||
-          p.categoryId === selectedCategory;
-
-        const matchesStore =
-          selectedStore === 'all' ||
-          p.storeId === selectedStore ||
-          p.store === selectedStore;
-
-        const matchesPrice = p.finalPrice <= priceRange;
-        const matchesRating = selectedRating === 0 || p.rating >= selectedRating;
-        const matchesDiscount = selectedDiscount === 0 || (p.discountPercentage || 0) >= selectedDiscount;
-        const matchesStock = !inStockOnly || p.stock > 0;
-
-        return (
-          matchesSearch &&
-          matchesCategory &&
-          matchesStore &&
-          matchesPrice &&
-          matchesRating &&
-          matchesDiscount &&
-          matchesStock
-        );
-      })
-      .sort((a, b) => {
-        if (sortBy === 'price-low') return a.finalPrice - b.finalPrice;
-        if (sortBy === 'price-high') return b.finalPrice - a.finalPrice;
-        if (sortBy === 'rating') return b.rating - a.rating;
-        if (sortBy === 'newest') return (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0);
-        if (sortBy === 'discount') return (b.discountPercentage || 0) - (a.discountPercentage || 0);
-        return (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
-      });
+    return filterAndSortProducts(products, {
+      searchQuery,
+      selectedCategory,
+      selectedStore,
+      priceRange,
+      selectedRating,
+      selectedDiscount,
+      inStockOnly,
+      sortBy
+    });
   }, [
     products,
     searchQuery,
