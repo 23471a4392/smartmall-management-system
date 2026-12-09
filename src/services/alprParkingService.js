@@ -3,6 +3,9 @@
  * Optical Recognition, Automatic Barrier Gate Actuators & EV Load Telemetry
  */
 
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage.js';
+import { isValidLicensePlate } from '../utils/validators.js';
+
 export const INITIAL_ALPR_LOGS = [
   {
     id: 'ALPR-9801',
@@ -125,56 +128,54 @@ class ALPRParkingService {
   }
 
   init() {
-    if (!localStorage.getItem(this.storageKeyLogs)) {
-      localStorage.setItem(this.storageKeyLogs, JSON.stringify(INITIAL_ALPR_LOGS));
+    const existingLogs = readStorageJSON(this.storageKeyLogs, null);
+    if (!Array.isArray(existingLogs) || existingLogs.length === 0) {
+      writeStorageJSON(this.storageKeyLogs, INITIAL_ALPR_LOGS);
     }
-    if (!localStorage.getItem(this.storageKeyEv)) {
-      localStorage.setItem(this.storageKeyEv, JSON.stringify(INITIAL_EV_CHARGERS));
+    const existingEv = readStorageJSON(this.storageKeyEv, null);
+    if (!Array.isArray(existingEv) || existingEv.length === 0) {
+      writeStorageJSON(this.storageKeyEv, INITIAL_EV_CHARGERS);
     }
   }
 
   getALPRLogs() {
-    try {
-      const data = localStorage.getItem(this.storageKeyLogs);
-      return data ? JSON.parse(data) : INITIAL_ALPR_LOGS;
-    } catch (e) {
-      console.error('Error loading ALPR logs', e);
-      return INITIAL_ALPR_LOGS;
-    }
+    const data = readStorageJSON(this.storageKeyLogs, INITIAL_ALPR_LOGS);
+    return Array.isArray(data) ? data : INITIAL_ALPR_LOGS;
   }
 
   saveALPRLogs(logs) {
-    localStorage.setItem(this.storageKeyLogs, JSON.stringify(logs));
+    const normalized = Array.isArray(logs) ? logs.slice(0, 200) : [];
+    return writeStorageJSON(this.storageKeyLogs, normalized);
   }
 
   getEVChargers() {
-    try {
-      const data = localStorage.getItem(this.storageKeyEv);
-      return data ? JSON.parse(data) : INITIAL_EV_CHARGERS;
-    } catch (e) {
-      console.error('Error loading EV chargers', e);
-      return INITIAL_EV_CHARGERS;
-    }
+    const data = readStorageJSON(this.storageKeyEv, INITIAL_EV_CHARGERS);
+    return Array.isArray(data) ? data : INITIAL_EV_CHARGERS;
   }
 
   saveEVChargers(chargers) {
-    localStorage.setItem(this.storageKeyEv, JSON.stringify(chargers));
+    return writeStorageJSON(this.storageKeyEv, Array.isArray(chargers) ? chargers : []);
   }
 
   simulateVehicleGateScan(plateNumber, gate = 'North Main Entrance Gate 1', direction = 'Entry') {
+    const normalizedPlate = String(plateNumber || '').trim().toUpperCase();
+    if (!isValidLicensePlate(normalizedPlate)) {
+      throw new Error(`Invalid license plate format: "${plateNumber}"`);
+    }
+    const normalizedDirection = direction === 'Exit' ? 'Exit' : 'Entry';
     const logs = this.getALPRLogs();
     const newLog = {
       id: `ALPR-${Math.floor(1000 + Math.random() * 9000)}`,
-      plateNumber: plateNumber.toUpperCase(),
-      gate,
-      direction,
+      plateNumber: normalizedPlate,
+      gate: String(gate || 'North Main Entrance Gate 1').trim(),
+      direction: normalizedDirection,
       timestamp: new Date().toLocaleTimeString(),
       confidencePct: Number((98.5 + Math.random() * 1.4).toFixed(1)),
       vehicleMake: 'Detected Passenger Car',
       assignedBay: `B-${Math.floor(1 + Math.random() * 30)}`,
       accessType: 'Visitor Parking',
       barrierTriggerStatus: 'Manual/Auto Override Raised',
-      feeEstimated: direction === 'Exit' ? 8.0 : 0.0
+      feeEstimated: normalizedDirection === 'Exit' ? 8.0 : 0.0
     };
 
     const updated = [newLog, ...logs];
@@ -182,9 +183,33 @@ class ALPRParkingService {
     return newLog;
   }
 
+  getEVFleetSummary() {
+    const chargers = this.getEVChargers();
+    const totalStations = chargers.length;
+    const activeSessions = chargers.filter((c) => Number(c.currentOutputKw) > 0).length;
+    const availableStations = chargers.filter((c) => String(c.status).includes('Available')).length;
+    const totalOutputKw = Number(
+      chargers.reduce((sum, c) => sum + Number(c.currentOutputKw || 0), 0).toFixed(1)
+    );
+    const totalCapacityKw = Number(
+      chargers.reduce((sum, c) => sum + Number(c.powerRatingKw || 0), 0).toFixed(1)
+    );
+    const utilizationPct =
+      totalCapacityKw > 0 ? Number(((totalOutputKw / totalCapacityKw) * 100).toFixed(1)) : 0;
+
+    return {
+      totalStations,
+      activeSessions,
+      availableStations,
+      totalOutputKw,
+      totalCapacityKw,
+      utilizationPct
+    };
+  }
+
   toggleBarrierGateOverride(gateName, raise = true) {
     return {
-      gate: gateName,
+      gate: String(gateName || 'Main Gate').trim(),
       status: raise ? 'BARRIER_RAISED' : 'BARRIER_LOWERED',
       actuatorPressureBar: 4.8,
       timestamp: new Date().toLocaleTimeString()
