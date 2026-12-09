@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Store, User, Mail, Lock, Phone, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
+import PasswordStrengthMeter from '../../components/common/PasswordStrengthMeter';
+import { isValidEmail, isValidPassword, isValidPhone } from '../../utils/validators';
 
 export default function Register() {
   const { register } = useAuth();
@@ -21,6 +23,18 @@ export default function Register() {
     e.preventDefault();
     if (!agreeTerms) {
       showToast('Please agree to terms and conditions.', 'warning');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+    if (!isValidPhone(phone)) {
+      showToast('Please enter a valid phone number.', 'error');
+      return;
+    }
+    if (!isValidPassword(password)) {
+      showToast('Password must be at least 6 characters long.', 'error');
       return;
     }
 
@@ -176,6 +190,7 @@ export default function Register() {
                   className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white outline-none focus:border-primary-500"
                 />
               </div>
+              <PasswordStrengthMeter password={password} />
             </div>
 
             <div className="pt-1 text-xs">
