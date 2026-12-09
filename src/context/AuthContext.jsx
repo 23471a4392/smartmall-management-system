@@ -1,5 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { initialUsers } from '../data/initialUsers';
+import {
+  getLockoutStatus,
+  recordFailedAttempt,
+  clearFailedAttempts,
+  recordAuthAuditEvent
+} from '../utils/authSecurity';
 
 const AuthContext = createContext();
 
@@ -61,26 +67,36 @@ export function AuthProvider({ children }) {
     }
   }, [currentUser]);
 
-  // Login handler with role auto-detection and generic error
+  // Login handler with role auto-detection, lockout guard, and audit logging
   const login = (email, password) => {
     if (!email || !password) {
       return { success: false, message: 'Invalid email or password.' };
     }
 
     const cleanEmail = email.toLowerCase().trim();
+    const lockState = getLockoutStatus(cleanEmail);
+    if (lockState.locked) {
+      recordAuthAuditEvent({ email: cleanEmail, eventType: 'LOGIN_BLOCKED_LOCKOUT', success: false });
+      return { success: false, message: 'Too many failed attempts. Please wait a few minutes and try again.' };
+    }
+
     const foundUser = users.find(
       u => u.email.toLowerCase() === cleanEmail && u.password === password
     );
 
     if (foundUser) {
       if (foundUser.status === 'suspended') {
+        recordAuthAuditEvent({ email: cleanEmail, eventType: 'LOGIN_SUSPENDED', role: foundUser.role, success: false });
         return { success: false, message: 'Invalid email or password.' };
       }
+      clearFailedAttempts(cleanEmail);
+      recordAuthAuditEvent({ email: cleanEmail, eventType: 'LOGIN_SUCCESS', role: foundUser.role, success: true });
       setCurrentUser(foundUser);
       return { success: true, user: foundUser, role: foundUser.role };
     }
 
-    // Generic error as instructed: "Invalid email or password."
+    recordFailedAttempt(cleanEmail);
+    recordAuthAuditEvent({ email: cleanEmail, eventType: 'LOGIN_FAILED', success: false });
     return { success: false, message: 'Invalid email or password.' };
   };
 
