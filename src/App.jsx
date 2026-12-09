@@ -49,75 +49,75 @@ import ResetPassword from './pages/auth/ResetPassword';
 import EmailVerification from './pages/auth/EmailVerification';
 import ChangePassword from './pages/auth/ChangePassword';
 
-// Customer Pages
-import CustomerLayout from './pages/customer/CustomerLayout';
-import CustomerDashboard from './pages/customer/CustomerDashboard';
-import CustomerProfile from './pages/customer/CustomerProfile';
-import CustomerAddresses from './pages/customer/CustomerAddresses';
-import CustomerWishlist from './pages/customer/CustomerWishlist';
-import CustomerCart from './pages/customer/CustomerCart';
-import CustomerCheckout from './pages/customer/CustomerCheckout';
-import OrderConfirmation from './pages/customer/OrderConfirmation';
-import CustomerOrders from './pages/customer/CustomerOrders';
-import CustomerOrderDetails from './pages/customer/CustomerOrderDetails';
-import CustomerOrderTracking from './pages/customer/CustomerOrderTracking';
-import CustomerReviews from './pages/customer/CustomerReviews';
-import CustomerNotifications from './pages/customer/CustomerNotifications';
-import CustomerCoupons from './pages/customer/CustomerCoupons';
-import CustomerPayments from './pages/customer/CustomerPayments';
-import CustomerParking from './pages/customer/CustomerParking';
-import CustomerFoodCourt from './pages/customer/CustomerFoodCourt';
-import CustomerEntertainment from './pages/customer/CustomerEntertainment';
-import CustomerEvents from './pages/customer/CustomerEvents';
-import CustomerMallServices from './pages/customer/CustomerMallServices';
+// Customer Pages (Lazy-loaded)
+const CustomerLayout = lazy(() => import('./pages/customer/CustomerLayout'));
+const CustomerDashboard = lazy(() => import('./pages/customer/CustomerDashboard'));
+const CustomerProfile = lazy(() => import('./pages/customer/CustomerProfile'));
+const CustomerAddresses = lazy(() => import('./pages/customer/CustomerAddresses'));
+const CustomerWishlist = lazy(() => import('./pages/customer/CustomerWishlist'));
+const CustomerCart = lazy(() => import('./pages/customer/CustomerCart'));
+const CustomerCheckout = lazy(() => import('./pages/customer/CustomerCheckout'));
+const OrderConfirmation = lazy(() => import('./pages/customer/OrderConfirmation'));
+const CustomerOrders = lazy(() => import('./pages/customer/CustomerOrders'));
+const CustomerOrderDetails = lazy(() => import('./pages/customer/CustomerOrderDetails'));
+const CustomerOrderTracking = lazy(() => import('./pages/customer/CustomerOrderTracking'));
+const CustomerReviews = lazy(() => import('./pages/customer/CustomerReviews'));
+const CustomerNotifications = lazy(() => import('./pages/customer/CustomerNotifications'));
+const CustomerCoupons = lazy(() => import('./pages/customer/CustomerCoupons'));
+const CustomerPayments = lazy(() => import('./pages/customer/CustomerPayments'));
+const CustomerParking = lazy(() => import('./pages/customer/CustomerParking'));
+const CustomerFoodCourt = lazy(() => import('./pages/customer/CustomerFoodCourt'));
+const CustomerEntertainment = lazy(() => import('./pages/customer/CustomerEntertainment'));
+const CustomerEvents = lazy(() => import('./pages/customer/CustomerEvents'));
+const CustomerMallServices = lazy(() => import('./pages/customer/CustomerMallServices'));
 
-// 11 Department-Specific Staff Pages
-import StaffLayout from './pages/staff/StaffLayout';
-import StoreSalesStaffDashboard from './pages/staff/StoreSalesStaffDashboard';
-import CashierStaffDashboard from './pages/staff/CashierStaffDashboard';
-import ParkingStaffDashboard from './pages/staff/ParkingStaffDashboard';
-import FoodCourtStaffDashboard from './pages/staff/FoodCourtStaffDashboard';
-import CinemaStaffDashboard from './pages/staff/CinemaStaffDashboard';
-import EventStaffDashboard from './pages/staff/EventStaffDashboard';
-import InventoryStaffDashboard from './pages/staff/InventoryStaffDashboard';
-import HousekeepingStaffDashboard from './pages/staff/HousekeepingStaffDashboard';
-import MaintenanceStaffDashboard from './pages/staff/MaintenanceStaffDashboard';
-import SecurityStaffDashboard from './pages/staff/SecurityStaffDashboard';
-import CustomerSupportStaffDashboard from './pages/staff/CustomerSupportStaffDashboard';
+// 11 Department-Specific Staff Pages (Lazy-loaded)
+const StaffLayout = lazy(() => import('./pages/staff/StaffLayout'));
+const StoreSalesStaffDashboard = lazy(() => import('./pages/staff/StoreSalesStaffDashboard'));
+const CashierStaffDashboard = lazy(() => import('./pages/staff/CashierStaffDashboard'));
+const ParkingStaffDashboard = lazy(() => import('./pages/staff/ParkingStaffDashboard'));
+const FoodCourtStaffDashboard = lazy(() => import('./pages/staff/FoodCourtStaffDashboard'));
+const CinemaStaffDashboard = lazy(() => import('./pages/staff/CinemaStaffDashboard'));
+const EventStaffDashboard = lazy(() => import('./pages/staff/EventStaffDashboard'));
+const InventoryStaffDashboard = lazy(() => import('./pages/staff/InventoryStaffDashboard'));
+const HousekeepingStaffDashboard = lazy(() => import('./pages/staff/HousekeepingStaffDashboard'));
+const MaintenanceStaffDashboard = lazy(() => import('./pages/staff/MaintenanceStaffDashboard'));
+const SecurityStaffDashboard = lazy(() => import('./pages/staff/SecurityStaffDashboard'));
+const CustomerSupportStaffDashboard = lazy(() => import('./pages/staff/CustomerSupportStaffDashboard'));
 
-// Manager Pages
-import ManagerLayout from './pages/manager/ManagerLayout';
-import ManagerDashboard from './pages/manager/ManagerDashboard';
-import ManagerFinancial from './pages/manager/ManagerFinancial';
-import ManagerRevenue from './pages/manager/ManagerRevenue';
-import ManagerSales from './pages/manager/ManagerSales';
-import ManagerEmployees from './pages/manager/ManagerEmployees';
-import ManagerAttendance from './pages/manager/ManagerAttendance';
-import ManagerShifts from './pages/manager/ManagerShifts';
-import ManagerStores from './pages/manager/ManagerStores';
-import ManagerInventory from './pages/manager/ManagerInventory';
-import ManagerCustomers from './pages/manager/ManagerCustomers';
-import ManagerTransactions from './pages/manager/ManagerTransactions';
-import ManagerOffers from './pages/manager/ManagerOffers';
-import ManagerReports from './pages/manager/ManagerReports';
-import ManagerAnalytics from './pages/manager/ManagerAnalytics';
-import ManagerSettings from './pages/manager/ManagerSettings';
+// Manager Pages (Lazy-loaded)
+const ManagerLayout = lazy(() => import('./pages/manager/ManagerLayout'));
+const ManagerDashboard = lazy(() => import('./pages/manager/ManagerDashboard'));
+const ManagerFinancial = lazy(() => import('./pages/manager/ManagerFinancial'));
+const ManagerRevenue = lazy(() => import('./pages/manager/ManagerRevenue'));
+const ManagerSales = lazy(() => import('./pages/manager/ManagerSales'));
+const ManagerEmployees = lazy(() => import('./pages/manager/ManagerEmployees'));
+const ManagerAttendance = lazy(() => import('./pages/manager/ManagerAttendance'));
+const ManagerShifts = lazy(() => import('./pages/manager/ManagerShifts'));
+const ManagerStores = lazy(() => import('./pages/manager/ManagerStores'));
+const ManagerInventory = lazy(() => import('./pages/manager/ManagerInventory'));
+const ManagerCustomers = lazy(() => import('./pages/manager/ManagerCustomers'));
+const ManagerTransactions = lazy(() => import('./pages/manager/ManagerTransactions'));
+const ManagerOffers = lazy(() => import('./pages/manager/ManagerOffers'));
+const ManagerReports = lazy(() => import('./pages/manager/ManagerReports'));
+const ManagerAnalytics = lazy(() => import('./pages/manager/ManagerAnalytics'));
+const ManagerSettings = lazy(() => import('./pages/manager/ManagerSettings'));
 
-// CEO Pages
-import CEOLayout from './pages/ceo/CEOLayout';
-import CEODashboard from './pages/ceo/CEODashboard';
-import CEOBusinessOverview from './pages/ceo/CEOBusinessOverview';
-import CEOFinancialPerformance from './pages/ceo/CEOFinancialPerformance';
-import CEORevenueAnalytics from './pages/ceo/CEORevenueAnalytics';
-import CEOProfitLoss from './pages/ceo/CEOProfitLoss';
-import CEOStorePerformance from './pages/ceo/CEOStorePerformance';
-import CEOEmployeePerformance from './pages/ceo/CEOEmployeePerformance';
-import CEOCustomerAnalytics from './pages/ceo/CEOCustomerAnalytics';
-import CEOSalesAnalytics from './pages/ceo/CEOSalesAnalytics';
-import CEOGrowthAnalytics from './pages/ceo/CEOGrowthAnalytics';
-import CEOReports from './pages/ceo/CEOReports';
-import CEOStrategicInsights from './pages/ceo/CEOStrategicInsights';
-import CEOSettings from './pages/ceo/CEOSettings';
+// CEO Pages (Lazy-loaded)
+const CEOLayout = lazy(() => import('./pages/ceo/CEOLayout'));
+const CEODashboard = lazy(() => import('./pages/ceo/CEODashboard'));
+const CEOBusinessOverview = lazy(() => import('./pages/ceo/CEOBusinessOverview'));
+const CEOFinancialPerformance = lazy(() => import('./pages/ceo/CEOFinancialPerformance'));
+const CEORevenueAnalytics = lazy(() => import('./pages/ceo/CEORevenueAnalytics'));
+const CEOProfitLoss = lazy(() => import('./pages/ceo/CEOProfitLoss'));
+const CEOStorePerformance = lazy(() => import('./pages/ceo/CEOStorePerformance'));
+const CEOEmployeePerformance = lazy(() => import('./pages/ceo/CEOEmployeePerformance'));
+const CEOCustomerAnalytics = lazy(() => import('./pages/ceo/CEOCustomerAnalytics'));
+const CEOSalesAnalytics = lazy(() => import('./pages/ceo/CEOSalesAnalytics'));
+const CEOGrowthAnalytics = lazy(() => import('./pages/ceo/CEOGrowthAnalytics'));
+const CEOReports = lazy(() => import('./pages/ceo/CEOReports'));
+const CEOStrategicInsights = lazy(() => import('./pages/ceo/CEOStrategicInsights'));
+const CEOSettings = lazy(() => import('./pages/ceo/CEOSettings'));
 
 // Enterprise Operational & BMS Pages (Lazy-loaded for optimal bundle splitting)
 const SmartEnergyGrid = lazy(() => import('./pages/operations/SmartEnergyGrid'));
