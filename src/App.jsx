@@ -198,9 +198,15 @@ import ShopperAugmentedRealityFittingRoom from './pages/customer/ShopperAugmente
 function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-[#171717] dark:bg-[#171717] text-[#F5F5F5] selection:bg-[#C9A227] selection:text-black transition-colors duration-200">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#D4AF37] focus:text-[#121212] focus:font-black focus:text-xs focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
       <Header />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
       <Footer />
