@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 
 // Context Providers
@@ -18,6 +18,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ToastContainer from './components/common/ToastContainer';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import LoadingSpinner from './components/common/LoadingSpinner';
 
 // Public Pages
 import Home from './pages/public/Home';
@@ -118,81 +119,81 @@ import CEOReports from './pages/ceo/CEOReports';
 import CEOStrategicInsights from './pages/ceo/CEOStrategicInsights';
 import CEOSettings from './pages/ceo/CEOSettings';
 
-// Enterprise Operational & BMS Pages
-import SmartEnergyGrid from './pages/operations/SmartEnergyGrid';
-import BuildingManagementHub from './pages/operations/BuildingManagementHub';
-import EmergencyCommandCenter from './pages/operations/EmergencyCommandCenter';
+// Enterprise Operational & BMS Pages (Lazy-loaded for optimal bundle splitting)
+const SmartEnergyGrid = lazy(() => import('./pages/operations/SmartEnergyGrid'));
+const BuildingManagementHub = lazy(() => import('./pages/operations/BuildingManagementHub'));
+const EmergencyCommandCenter = lazy(() => import('./pages/operations/EmergencyCommandCenter'));
 
 // Commercial Leasing & Retail Standards
-import TenantLeasingHub from './pages/manager/TenantLeasingHub';
-import StoreAuditCompliance from './pages/manager/StoreAuditCompliance';
+const TenantLeasingHub = lazy(() => import('./pages/manager/TenantLeasingHub'));
+const StoreAuditCompliance = lazy(() => import('./pages/manager/StoreAuditCompliance'));
 
 // VIP Customer Experience, Omnichannel & Gamification
-import VIPPersonalShopper from './pages/customer/VIPPersonalShopper';
-import ClickAndCollectHub from './pages/customer/ClickAndCollectHub';
-import MallRewardsPlayground from './pages/customer/MallRewardsPlayground';
+const VIPPersonalShopper = lazy(() => import('./pages/customer/VIPPersonalShopper'));
+const ClickAndCollectHub = lazy(() => import('./pages/customer/ClickAndCollectHub'));
+const MallRewardsPlayground = lazy(() => import('./pages/customer/MallRewardsPlayground'));
 
 // Financial Accounting & Vendor Procurement
-import MallAccountingHub from './pages/finance/MallAccountingHub';
-import VendorProcurementHub from './pages/finance/VendorProcurementHub';
+const MallAccountingHub = lazy(() => import('./pages/finance/MallAccountingHub'));
+const VendorProcurementHub = lazy(() => import('./pages/finance/VendorProcurementHub'));
 
 // Spatial Analytics & Predictive Forecasting
-import MallFootfallHeatmap from './pages/analytics/MallFootfallHeatmap';
-import PredictiveTenantForecasting from './pages/analytics/PredictiveTenantForecasting';
+const MallFootfallHeatmap = lazy(() => import('./pages/analytics/MallFootfallHeatmap'));
+const PredictiveTenantForecasting = lazy(() => import('./pages/analytics/PredictiveTenantForecasting'));
 
 // Staff Specialized Terminals
-import ParkingALPRTerminal from './pages/staff/ParkingALPRTerminal';
-import CashierVaultReconciliation from './pages/staff/CashierVaultReconciliation';
-import FoodCourtKitchenTelemetry from './pages/staff/FoodCourtKitchenTelemetry';
-import ValetKeyTerminal from './pages/staff/ValetKeyTerminal';
+const ParkingALPRTerminal = lazy(() => import('./pages/staff/ParkingALPRTerminal'));
+const CashierVaultReconciliation = lazy(() => import('./pages/staff/CashierVaultReconciliation'));
+const FoodCourtKitchenTelemetry = lazy(() => import('./pages/staff/FoodCourtKitchenTelemetry'));
+const ValetKeyTerminal = lazy(() => import('./pages/staff/ValetKeyTerminal'));
 
 // CCTV Security Matrix & Guard Tour Operations
-import CCTVCommandMatrix from './pages/operations/CCTVCommandMatrix';
-import GuardPatrolDispatch from './pages/operations/GuardPatrolDispatch';
-import HousekeepingAuditTerminal from './pages/operations/HousekeepingAuditTerminal';
+const CCTVCommandMatrix = lazy(() => import('./pages/operations/CCTVCommandMatrix'));
+const GuardPatrolDispatch = lazy(() => import('./pages/operations/GuardPatrolDispatch'));
+const HousekeepingAuditTerminal = lazy(() => import('./pages/operations/HousekeepingAuditTerminal'));
 
 // Customer Digital Gift Cards & Cross-Shopping AI
-import DigitalGiftCardsHub from './pages/customer/DigitalGiftCardsHub';
-import TenantFootfallConversionDeepDive from './pages/analytics/TenantFootfallConversionDeepDive';
+const DigitalGiftCardsHub = lazy(() => import('./pages/customer/DigitalGiftCardsHub'));
+const TenantFootfallConversionDeepDive = lazy(() => import('./pages/analytics/TenantFootfallConversionDeepDive'));
 
 // Subterranean Dock Logistics, Vertical Transport & 3D Wayfinding
-import DockLoadingManagement from './pages/operations/DockLoadingManagement';
-import EscalatorElevatorVerticalTransport from './pages/operations/EscalatorElevatorVerticalTransport';
-import Interactive3DWayfinding from './pages/public/Interactive3DWayfinding';
-import VirtualMallConciergeAI from './pages/customer/VirtualMallConciergeAI';
-import SecurityIncidentCommandWorkbench from './pages/staff/SecurityIncidentCommandWorkbench';
+const DockLoadingManagement = lazy(() => import('./pages/operations/DockLoadingManagement'));
+const EscalatorElevatorVerticalTransport = lazy(() => import('./pages/operations/EscalatorElevatorVerticalTransport'));
+const Interactive3DWayfinding = lazy(() => import('./pages/public/Interactive3DWayfinding'));
+const VirtualMallConciergeAI = lazy(() => import('./pages/customer/VirtualMallConciergeAI'));
+const SecurityIncidentCommandWorkbench = lazy(() => import('./pages/staff/SecurityIncidentCommandWorkbench'));
 
 // DOOH Signage, Fit-Out Permits, Lost & Found, and Executive ESG
-import DigitalSignageAdManager from './pages/operations/DigitalSignageAdManager';
-import TenantFitOutPermitsHub from './pages/operations/TenantFitOutPermitsHub';
-import ShopperLostAndFoundHub from './pages/customer/ShopperLostAndFoundHub';
-import ExecutiveESGReporting from './pages/manager/ExecutiveESGReporting';
+const DigitalSignageAdManager = lazy(() => import('./pages/operations/DigitalSignageAdManager'));
+const TenantFitOutPermitsHub = lazy(() => import('./pages/operations/TenantFitOutPermitsHub'));
+const ShopperLostAndFoundHub = lazy(() => import('./pages/customer/ShopperLostAndFoundHub'));
+const ExecutiveESGReporting = lazy(() => import('./pages/manager/ExecutiveESGReporting'));
 
 // Facilities Asset Lifecycle, Ultrasonic Parking Guidance & VIP Salons
-import FacilitiesAssetLifecycleHub from './pages/operations/FacilitiesAssetLifecycleHub';
-import ParkingUltrasonicSensorsHub from './pages/operations/ParkingUltrasonicSensorsHub';
-import PrivateVIPSalonSuites from './pages/customer/PrivateVIPSalonSuites';
+const FacilitiesAssetLifecycleHub = lazy(() => import('./pages/operations/FacilitiesAssetLifecycleHub'));
+const ParkingUltrasonicSensorsHub = lazy(() => import('./pages/operations/ParkingUltrasonicSensorsHub'));
+const PrivateVIPSalonSuites = lazy(() => import('./pages/customer/PrivateVIPSalonSuites'));
 
 // Hydrological Utilities SCADA & Thermal Pickup Lockers
-import WaterUtilityInfrastructureHub from './pages/operations/WaterUtilityInfrastructureHub';
-import ShopperSmartValetLockerPickup from './pages/customer/ShopperSmartValetLockerPickup';
+const WaterUtilityInfrastructureHub = lazy(() => import('./pages/operations/WaterUtilityInfrastructureHub'));
+const ShopperSmartValetLockerPickup = lazy(() => import('./pages/customer/ShopperSmartValetLockerPickup'));
 
 // CineMax IMAX Multiplex & Projection Telemetry
-import CinemaBoxOfficeMultiplex from './pages/customer/CinemaBoxOfficeMultiplex';
-import CinemaProjectionBoothTelemetry from './pages/operations/CinemaProjectionBoothTelemetry';
+const CinemaBoxOfficeMultiplex = lazy(() => import('./pages/customer/CinemaBoxOfficeMultiplex'));
+const CinemaProjectionBoothTelemetry = lazy(() => import('./pages/operations/CinemaProjectionBoothTelemetry'));
 
 // Telecom 5G DAS & Enterprise WAN Telemetry
-import TelecomNetworkInfrastructureHub from './pages/operations/TelecomNetworkInfrastructureHub';
+const TelecomNetworkInfrastructureHub = lazy(() => import('./pages/operations/TelecomNetworkInfrastructureHub'));
 
 // Spatial Architectural Audio Tour & Acoustic Soundscapes
-import MallCuratedAudioWalk from './pages/customer/MallCuratedAudioWalk';
+const MallCuratedAudioWalk = lazy(() => import('./pages/customer/MallCuratedAudioWalk'));
 
 // Interactive Celebratory Gift Registry & Wishlist
-import MallInteractiveGiftRegistry from './pages/customer/MallInteractiveGiftRegistry';
+const MallInteractiveGiftRegistry = lazy(() => import('./pages/customer/MallInteractiveGiftRegistry'));
 
 // Autonomous Robotics Fleet SCADA & AR Virtual Fitting Room
-import AutonomousRoboticsFleetCommand from './pages/operations/AutonomousRoboticsFleetCommand';
-import ShopperAugmentedRealityFittingRoom from './pages/customer/ShopperAugmentedRealityFittingRoom';
+const AutonomousRoboticsFleetCommand = lazy(() => import('./pages/operations/AutonomousRoboticsFleetCommand'));
+const ShopperAugmentedRealityFittingRoom = lazy(() => import('./pages/customer/ShopperAugmentedRealityFittingRoom'));
 
 // Main Public Layout wrapper
 function MainLayout() {
@@ -227,7 +228,8 @@ export default function App() {
                   <NotificationProvider>
                     <ReviewProvider>
                       <BrowserRouter>
-                        <Routes>
+                        <Suspense fallback={<LoadingSpinner fullScreen label="Loading SmartMall module..." />}>
+                          <Routes>
                           {/* All routes inside MainLayout */}
                           <Route element={<MainLayout />}>
                             {/* Public Store Pages */}
@@ -472,7 +474,8 @@ export default function App() {
 
                           {/* Fallback */}
                           <Route path="*" element={<Navigate to="/" replace />} />
-                        </Routes>
+                          </Routes>
+                        </Suspense>
                       </BrowserRouter>
                     </ReviewProvider>
                   </NotificationProvider>
