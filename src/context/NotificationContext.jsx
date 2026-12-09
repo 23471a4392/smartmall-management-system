@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { readStorageJSON, writeStorageJSON } from '../utils/safeStorage';
 
 const NotificationContext = createContext();
 
@@ -57,14 +58,14 @@ const initialNotifications = [
 
 export function NotificationProvider({ children }) {
   const [notifications, setNotifications] = useState(() => {
-    const saved = localStorage.getItem('smartmall_notifications');
-    return saved ? JSON.parse(saved) : initialNotifications;
+    const saved = readStorageJSON('smartmall_notifications', null);
+    return Array.isArray(saved) ? saved : initialNotifications;
   });
 
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem('smartmall_notifications', JSON.stringify(notifications));
+    writeStorageJSON('smartmall_notifications', notifications);
   }, [notifications]);
 
   // Trigger floating toast
